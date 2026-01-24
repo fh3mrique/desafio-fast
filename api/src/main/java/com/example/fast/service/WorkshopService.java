@@ -2,26 +2,28 @@ package com.example.fast.service;
 
 import com.example.fast.api.dtos.CreateWorkshopRequest;
 import com.example.fast.api.dtos.WorkshopResponse;
-import com.example.fast.api.mapper.WorkshopMapper;
 import com.example.fast.domain.entities.Workshop;
-import com.example.fast.domain.repositories.WorkshopRepository;
-import jakarta.transaction.Transactional;
+import com.example.fast.domain.gateway.WorkshopGateway;
 import org.springframework.stereotype.Service;
 
 @Service
 public class WorkshopService {
 
-    private final WorkshopRepository workshopRepository;
+    private final WorkshopGateway workshopGateway;
 
-    public WorkshopService(WorkshopRepository workshopRepository) {
-        this.workshopRepository = workshopRepository;
+    public WorkshopService(WorkshopGateway workshopGateway) {
+        this.workshopGateway = workshopGateway;
     }
 
-    @Transactional()
     public WorkshopResponse create(CreateWorkshopRequest request) {
+        Workshop workshop = new Workshop(
+                null,
+                request.getNome(),
+                request.getDataRealizacao(),
+                request.getDescricao()
+        );
 
-        Workshop entity = WorkshopMapper.toEntity(request);
-        Workshop saved = workshopRepository.save(entity);
-        return WorkshopMapper.toResponse(saved);
+        Workshop created = workshopGateway.cadastrar(workshop);
+        return WorkshopResponse.fromDomain(created);
     }
 }

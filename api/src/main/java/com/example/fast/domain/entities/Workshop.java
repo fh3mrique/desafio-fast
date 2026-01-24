@@ -1,64 +1,52 @@
 package com.example.fast.domain.entities;
 
-import jakarta.persistence.*;
-
-import java.time.Instant;
 import java.time.LocalDateTime;
 
-@Entity
-@Table(name =  "tb_workshop")
 public class Workshop {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String name;
-    private LocalDateTime scheduledAt;
-    @Column(columnDefinition = "TEXT")
-    private String description;
+    private String nome;
+    private LocalDateTime dataRealizacao;
+    private String descricao;
 
+    public Workshop() {}
 
-    public Workshop(Long id, String name, LocalDateTime scheduledAt, String description) {
+    public Workshop(Long id, String nome, LocalDateTime dataRealizacao, String descricao) {
         this.id = id;
-        this.name = name;
-        this.scheduledAt = scheduledAt;
-        this.description = description;
+        this.nome = nome;
+        this.dataRealizacao = dataRealizacao;
+        this.descricao = descricao;
     }
-
-    public Workshop() {
-
-    }
-
 
     public Long getId() {
         return id;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public LocalDateTime getDataRealizacao() {
+        return dataRealizacao;
+    }
+
+    public String getDescricao() {
+        return descricao;
     }
 
     public void setId(Long id) {
         this.id = id;
     }
 
-    public LocalDateTime getScheduledAt() {
-        return scheduledAt;
+    public void setNome(String nome) {
+        this.nome = nome;
     }
 
-    public void setScheduledAt(LocalDateTime scheduledAt) {
-        this.scheduledAt = scheduledAt;
+    public void setDataRealizacao(LocalDateTime dataRealizacao) {
+        this.dataRealizacao = dataRealizacao;
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
+    public void setDescricao(String descricao) {
+        this.descricao = descricao;
     }
 }

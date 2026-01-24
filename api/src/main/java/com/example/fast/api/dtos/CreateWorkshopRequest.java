@@ -4,19 +4,15 @@ import java.time.LocalDateTime;
 
 public class CreateWorkshopRequest {
 
-    private String name;
-
+    private String nome;
     private LocalDateTime dataRealizacao;
+    private String descricao;
 
-    private String description;
-
-    public CreateWorkshopRequest() {}
-
-    public String getName() { return name; }
+    public String getNome() { return nome; }
     public LocalDateTime getDataRealizacao() { return dataRealizacao; }
-    public String getDescription() { return description; }
+    public String getDescricao() { return descricao; }
 
-    public void setName(String name) { this.name = name; }
+    public void setNome(String nome) { this.nome = nome; }
     public void setDataRealizacao(LocalDateTime dataRealizacao) { this.dataRealizacao = dataRealizacao; }
-    public void setDescription(String description) { this.description = description; }
+    public void setDescricao(String descricao) { this.descricao = descricao; }
 }
