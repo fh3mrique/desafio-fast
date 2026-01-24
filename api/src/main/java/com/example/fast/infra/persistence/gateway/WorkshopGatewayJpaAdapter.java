@@ -6,6 +6,8 @@ import com.example.fast.domain.gateway.WorkshopGateway;
 import com.example.fast.infra.persistence.repositories.WorkshopJpaRepository;
 import org.springframework.stereotype.Component;
 
+import java.util.Optional;
+
 @Component
 public class WorkshopGatewayJpaAdapter implements WorkshopGateway {
 
@@ -19,5 +21,10 @@ public class WorkshopGatewayJpaAdapter implements WorkshopGateway {
     public Workshop cadastrar(Workshop workshop) {
         var salvo = repo.save(WorkshopMapper.toJpa(workshop));
         return WorkshopMapper.toDomain(salvo);
+    }
+
+    @Override
+    public Optional<Workshop> buscarPorId(Long id) {
+        return repo.findById(id).map(WorkshopMapper::toDomain);
     }
 }
