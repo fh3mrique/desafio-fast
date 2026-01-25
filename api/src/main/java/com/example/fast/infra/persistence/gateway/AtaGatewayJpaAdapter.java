@@ -11,6 +11,7 @@ import com.example.fast.infra.persistence.repositories.WorkshopJpaRepository;
 import org.springframework.stereotype.Component;
 
 import java.util.HashSet;
+import java.util.List;
 
 @Component
 public class AtaGatewayJpaAdapter implements AtaGateway {
@@ -18,11 +19,13 @@ public class AtaGatewayJpaAdapter implements AtaGateway {
     private final AtaJpaRepository ataRepo;
     private final WorkshopJpaRepository workshopRepo;
     private final ColaboradorJpaRepository colaboradorRepo;
+    private final AtaJpaRepository ataJpaRepository;
 
-    public AtaGatewayJpaAdapter(AtaJpaRepository ataRepo, WorkshopJpaRepository workshopRepo, ColaboradorJpaRepository colaboradorRepo) {
+    public AtaGatewayJpaAdapter(AtaJpaRepository ataRepo, WorkshopJpaRepository workshopRepo, ColaboradorJpaRepository colaboradorRepo, AtaJpaRepository ataJpaRepository) {
         this.ataRepo = ataRepo;
         this.workshopRepo = workshopRepo;
         this.colaboradorRepo = colaboradorRepo;
+        this.ataJpaRepository = ataJpaRepository;
     }
 
     @Override
@@ -40,4 +43,50 @@ public class AtaGatewayJpaAdapter implements AtaGateway {
         var saved = ataRepo.save(entity);
         return AtaMapper.toDomain(saved);
     }
+
+
+    @Override
+    public Ata addColaborador(Long workshopId, Long ataId, Long colaboradorId) {
+        var ata = ataRepo.findById(ataId)
+                .orElseThrow(() -> new RuntimeException("Ata não encontrada: " + ataId));
+
+        if (!ata.getWorkshop().getId().equals(workshopId)) {
+            throw new RuntimeException("Ata " + ataId + " não pertence ao Workshop " + workshopId);
+        }
+
+        var colaborador = colaboradorRepo.findById(colaboradorId)
+                .orElseThrow(() -> new RuntimeException("Colaborador não encontrado: " + colaboradorId));
+
+        ata.getColaboradores().add(colaborador);
+
+        var saved = ataRepo.save(ata);
+        return AtaMapper.toDomain(saved);
+    }
+
+
+    @Override
+    public Ata removeColaborador(Long ataId, Long colaboradorId) {
+        var ata = ataRepo.findById(ataId)
+                .orElseThrow(() -> new RuntimeException("Ata não encontrada: " + ataId));
+
+        boolean removed = ata.getColaboradores().removeIf(c -> c.getId().equals(colaboradorId));
+
+        if (!removed) {
+            throw new RuntimeException("Colaborador " + colaboradorId + " não está na Ata " + ataId);
+        }
+
+        var saved = ataRepo.save(ata);
+        return AtaMapper.toDomain(saved);
+    }
+
+
+
+    @Override
+    public List<Ata> findAll() {
+        return ataJpaRepository.findAllComWorkshopEColaboradores()
+                .stream()
+                .map(AtaMapper::toDomain)
+                .toList();
+    }
+
 }
