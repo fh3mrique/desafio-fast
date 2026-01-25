@@ -1,0 +1,38 @@
+<div class="filter">
+  <form class="form">
+    <div class="form__workshop">
+      <mat-form-field class="example-full-width">
+        <mat-label>Workshop</mat-label>
+        <input matInput placeholder="Ex. Pizza" value="Sushi" />
+      </mat-form-field>
+    </div>
+
+    <div class="form__colaborador">
+      <mat-form-field class="example-full-width">
+        <mat-label>colaborador</mat-label>
+        <input matInput placeholder="Ex. Pizza" value="Sushi" />
+      </mat-form-field>
+    </div>
+
+    <div class="form__date-picker">
+      <mat-form-field>
+        <mat-label>Cadastro</mat-label>
+        <mat-date-range-input [rangePicker]="picker">
+          <input matStartDate placeholder="Start date" />
+          <input matEndDate placeholder="End date" />
+        </mat-date-range-input>
+        <mat-hint>MM/DD/YYYY ? MM/DD/YYYY</mat-hint>
+        <mat-datepicker-toggle
+          matIconSuffix
+          [for]="picker"
+        ></mat-datepicker-toggle>
+        <mat-date-range-picker #picker></mat-date-range-picker>
+      </mat-form-field>
+    </div>
+
+
+    <div class="form__button">
+        <button mat-raised-button color="primary">Primary</button>
+    </div>
+  </form>
+</div>

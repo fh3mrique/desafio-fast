@@ -1,0 +1,42 @@
+<div class="ata-list">
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+
+    <!-- ID -->
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef>#</th>
+      <td mat-cell *matCellDef="let element" class="ata-list__item">
+        {{ element.id }}
+      </td>
+    </ng-container>
+
+    <!-- Workshop -->
+    <ng-container matColumnDef="workshop">
+      <th mat-header-cell *matHeaderCellDef>Workshop</th>
+      <td mat-cell *matCellDef="let element" class="ata-list__item" (click)="onWorkshopSelected(element)">
+        {{ element.workshop }}
+      </td>
+    </ng-container>
+
+    <!-- Data -->
+<ng-container matColumnDef="data">
+  <th mat-header-cell *matHeaderCellDef>Data</th>
+  <td mat-cell *matCellDef="let element" class="ata-list__item"
+      (click)="onWorkshopSelected(element)">
+    {{ element.data }}
+  </td>
+</ng-container>
+
+<!-- Colaboradores -->
+<ng-container matColumnDef="colaboradores">
+  <th mat-header-cell *matHeaderCellDef>Colaboradores</th>
+  <td mat-cell *matCellDef="let element" class="ata-list__item"
+      (click)="onWorkshopSelected(element)">
+    {{ element.colaboradores }}
+  </td>
+</ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"  ></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;" ></tr>
+
+  </table>
+</div>
