@@ -1,12 +1,6 @@
-import { Component } from '@angular/core';
-import { IWorkshop } from 'src/app/interfaces/ata/workshop.interface';
-
-export interface AtaListItem {
-  id: number;
-  workshop: string;
-  data: string;
-  colaboradores: number;
-}
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { AtasList } from 'src/app/data/atas-list';
+import { IAta } from 'src/app/interfaces/ata/ata.interface';
 
 @Component({
   selector: 'app-ata-list',
@@ -14,37 +8,13 @@ export interface AtaListItem {
   styleUrls: ['./ata-list.component.scss']
 })
 export class AtaListComponent {
+  @Output("ataSelected") ataSelectedEmitt = new EventEmitter<IAta>();
 
-  displayedColumns: string[] = [
-    'id',
-    'workshop',
-    'data',
-    'colaboradores'
-  ];
+  displayedColumns: string[] = ['id', 'workshop', 'data', 'colaboradores'];
 
-  dataSource: AtaListItem[] = [
-    {
-      id: 1,
-      workshop: 'Clean Code na Prática',
-      data: '16/01/2025',
-      colaboradores: 3
-    },
-    {
-      id: 2,
-      workshop: 'Arquitetura Hexagonal',
-      data: '20/01/2025',
-      colaboradores: 5
-    },
-    {
-      id: 3,
-      workshop: 'Spring Boot Avançado',
-      data: '25/01/2025',
-      colaboradores: 4
-    }
-  ];
+  @Input({required: true}) dataSource: IAta[] = [];
 
-  onWorkshopSelected(Workshop: IWorkshop): void {
-      console.log('Workshop selecionado:', Workshop);
+  onAtaSelected(ata: IAta): void {
+    this.ataSelectedEmitt.emit(ata);
   }
-
 }

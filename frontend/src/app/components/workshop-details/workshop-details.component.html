@@ -1,23 +1,21 @@
+<div class="workshop-details" *ngIf="ata as a; else empty">
+  <h2 class="u-text-align-center">{{ a.workshop.nome }}</h2>
 
-<div class="workshop-details">
+  <p><strong>Data:</strong> {{ a.workshop.dataRealizacao }}</p>
+  <p>{{ a.workshop.descricao }}</p>
 
-    <h2 class="u-text-align-center">Clean Code na Prática</h2>
-    <p><strong>Data:</strong> 16/01/2025</p>
-    <p>
-        Refatoração guiada por legibilidade, nomes e responsabilidades.
-    </p>
-    
-    <mat-divider></mat-divider>
-    
-    <h3>Colaboradores</h3>
-    
-    <mat-list role="list">
-        <mat-list-item>Ana Beatriz</mat-list-item>
-        <mat-divider></mat-divider>
-        
-        <mat-list-item>Bruno Henrique</mat-list-item>
-        <mat-divider></mat-divider>
-        
-        <mat-list-item>Carla Souza</mat-list-item>
-    </mat-list>
+  <mat-divider></mat-divider>
+
+  <h3>Colaboradores</h3>
+
+  <mat-list role="list">
+    <ng-container *ngFor="let c of a.colaboradores; let last = last">
+      <mat-list-item>{{ c.nome }}</mat-list-item>
+      <mat-divider *ngIf="!last"></mat-divider>
+    </ng-container>
+  </mat-list>
 </div>
+
+<ng-template #empty>
+  <p style="padding: 16px;">Selecione uma ata na lista.</p>
+</ng-template>

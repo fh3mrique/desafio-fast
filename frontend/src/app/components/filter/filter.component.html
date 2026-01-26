@@ -1,16 +1,16 @@
 <div class="filter">
-  <form class="form">
+  <div class="form">
     <div class="form__workshop">
       <mat-form-field class="example-full-width">
         <mat-label>Workshop</mat-label>
-        <input matInput placeholder="Ex. Pizza" value="Sushi" />
+        <input matInput placeholder="Ex. Pizza" [(ngModel)]="filterOptions.workshop" />
       </mat-form-field>
     </div>
 
     <div class="form__colaborador">
       <mat-form-field class="example-full-width">
         <mat-label>colaborador</mat-label>
-        <input matInput placeholder="Ex. Pizza" value="Sushi" />
+        <input matInput placeholder="Ex. Pizza"  />
       </mat-form-field>
     </div>
 
@@ -18,8 +18,8 @@
       <mat-form-field>
         <mat-label>Cadastro</mat-label>
         <mat-date-range-input [rangePicker]="picker">
-          <input matStartDate placeholder="Start date" />
-          <input matEndDate placeholder="End date" />
+          <input matStartDate placeholder="Start date" [(ngModel)]="filterOptions.startDate"  />
+          <input matEndDate placeholder="End date" [(ngModel)]="filterOptions.endDate" />
         </mat-date-range-input>
         <mat-hint>MM/DD/YYYY ? MM/DD/YYYY</mat-hint>
         <mat-datepicker-toggle
@@ -32,7 +32,7 @@
 
 
     <div class="form__button">
-        <button mat-raised-button color="primary">Primary</button>
+        <button mat-raised-button color="primary" (click)="onSearch()">Buscar</button>
     </div>
-  </form>
+  </div>
 </div>

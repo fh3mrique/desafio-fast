@@ -1,19 +1,15 @@
 <div class="container">
   <div class="left-container">
     <div class="top-div">
-
-      <app-filter></app-filter>
+      <app-filter (onSearch)="onFilterSearch($event)"></app-filter>
     </div>
 
     <div class="main-left-div">
-        <app-ata-list></app-ata-list>
+      <app-ata-list [dataSource]="dataSourceFiltred" (ataSelected)="onAtaSelected($event)"></app-ata-list>
     </div>
-
   </div>
 
   <div class="right-div">
-    <app-workshop-details></app-workshop-details>
+    <app-workshop-details [ata]="ataSelected" *ngIf="showAtaDetails"></app-workshop-details>
   </div>
-
-
 </div>
