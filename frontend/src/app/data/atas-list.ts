@@ -1,14 +1,13 @@
 import { IAta } from "../interfaces/ata/ata.interface";
 
-
 export const AtasList: IAta[] = [
   {
     id: 1,
     workshop: {
       id: 101,
-      nome: "Clean Code na Prática",
+      nome: "Clean Code na Pratica",
       dataRealizacao: "2025-01-16",
-      descricao: "Refatoração guiada por legibilidade, nomes e responsabilidades."
+      descricao: "Refatoracao guiada por legibilidade nomes e responsabilidades"
     },
     colaboradores: [
       { id: 1, nome: "Ana Beatriz" },
@@ -22,7 +21,7 @@ export const AtasList: IAta[] = [
       id: 102,
       nome: "Spring Boot Observability",
       dataRealizacao: "2025-04-17",
-      descricao: "Logs estruturados, métricas e tracing com OpenTelemetry."
+      descricao: "Logs estruturados metricas e tracing com OpenTelemetry"
     },
     colaboradores: [
       { id: 2, nome: "Bruno Henrique" },
@@ -34,9 +33,9 @@ export const AtasList: IAta[] = [
     id: 3,
     workshop: {
       id: 103,
-      nome: "Angular Forms e Validação",
+      nome: "Angular Forms e Validacao",
       dataRealizacao: "2025-07-17",
-      descricao: "Reactive Forms, validators customizados e UX de formulários."
+      descricao: "Reactive Forms validators customizados e UX de formularios"
     },
     colaboradores: [
       { id: 1, nome: "Ana Beatriz" },
@@ -50,7 +49,7 @@ export const AtasList: IAta[] = [
       id: 104,
       nome: "SQL Performance Essentials",
       dataRealizacao: "2025-10-16",
-      descricao: "Índices, planos de execução e anti-patterns comuns."
+      descricao: "Indices planos de execucao e anti patterns comuns"
     },
     colaboradores: [
       { id: 5, nome: "Eduardo Silva" },
@@ -64,12 +63,12 @@ export const AtasList: IAta[] = [
       id: 105,
       nome: "Testes com JUnit e Mockito",
       dataRealizacao: "2026-01-15",
-      descricao: "TDD, mocks, stubs e boas práticas de testes."
+      descricao: "TDD mocks stubs e boas praticas de testes"
     },
     colaboradores: [
       { id: 1, nome: "Ana Beatriz" },
       { id: 4, nome: "Daniela Lima" },
-      { id: 10, nome: "João Pedro" }
+      { id: 10, nome: "Joao Pedro" }
     ]
   }
 ];
